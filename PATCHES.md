@@ -33,6 +33,10 @@ We ship the terminal version only (`./cmd/game`, upstream's
   game starts without `assets/gen/faces`; merchants then have no face.
 - **Text logo** (`ui/menus/mainmenu`): without `assets/images/title.jpg`
   the main menu shows the game's own text logo (`ui.Title`) in red.
+- **Plays on without an audio device** (`system/audio/audio.go`): on a
+  Windows machine with no sound device the game stopped at start
+  (`speaker.Init` failed and it panicked). It now logs the error and plays
+  silently.
 
 Session logging is upstream's own: `logs/global.log` for the program and
 one `logs/S <date> <time>.txt` per run with the run's events, both in

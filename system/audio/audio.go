@@ -114,7 +114,9 @@ func InitAudio() {
 	}
 
 	if err := speaker.Init(sampleRate, bufferSize); err != nil {
-		panic(err)
+		// no audio device (a server, a remote desktop): play on without sound
+		log.Println("audio disabled:", err)
+		return
 	}
 
 	speaker.Play(music)
